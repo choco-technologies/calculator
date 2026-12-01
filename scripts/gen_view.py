@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generates views/calculator.dmvs: the keys are a grid of boxes whose size follows the size the application is given ($view.w, $view.h).
+"""Generates views/epaper-240x320/calculator.dmvs: the keys are a grid of boxes whose size follows the size the application is given ($view.w, $view.h).
 
 A key is a box with a handler that tells the application which key it is (EMIT "press", <ascii>); a pressed key is drawn inverted.
-Run it from the root of the repository after changing the layout: python3 scripts/gen_view.py > views/calculator.dmvs
+Run it from the root of the repository after changing the layout: python3 scripts/gen_view.py > views/epaper-240x320/calculator.dmvs
 """
 ROWS = [
     [("C", "c", "fn"), ("+-", "n", "fn"), ("%", "%", "fn"), ("/", "/", "op")],

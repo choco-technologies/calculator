@@ -8,13 +8,17 @@ dmd=./${module}.dmd => ${destination}/${module}.dmd [origin=${dmf_dir}/${module}
 version=./${module}_version.txt => ${destination}/${module}_version.txt [origin=${dmf_dir}/${module}_version.txt]
 
 # === The view (converted from views) ===
-views=./views => ${views_dir} [origin=${views_dir}]
+views=./views/epaper-240x320 => ${views_dir} [screen=epaper-240x320] [default=true] [origin=${views_dir}/epaper-240x320]
+views=./views/480x800 => ${views_dir} [screen=480x800] [origin=${views_dir}/480x800]
+license=./LICENSE-Inter.txt => ${destination}/${module}/LICENSE-Inter.txt [origin=${repo_dir}/assets/fonts/LICENSE-Inter.txt]
 
-# === Icons (converted from icons): the default one and a small one, and the e-paper's own of both ===
+# === Icons (converted from icons): the default one and a small one, and the own of both of the e-paper and of the 480x800 screen ===
 icon=./icon.dmvi => ${icons_dir}/${module}.dmvi [origin=${icons_dir}/${module}.dmvi]
 icon=./icon-small.dmvi => ${icons_dir}/${module}.dmvi [variant=small] [origin=${icons_dir}/${module}.dmvi]
 icon=./icon-epaper-240x320.dmvi => ${icons_dir}/${module}.dmvi [screen=epaper-240x320] [origin=${icons_dir}/epaper-240x320/${module}.dmvi]
 icon=./icon-small-epaper-240x320.dmvi => ${icons_dir}/${module}.dmvi [variant=small] [screen=epaper-240x320] [origin=${icons_dir}/epaper-240x320/${module}.dmvi]
+icon=./icon-480x800.dmvi => ${icons_dir}/${module}.dmvi [screen=480x800] [origin=${icons_dir}/480x800/${module}.dmvi]
+icon=./icon-small-480x800.dmvi => ${icons_dir}/${module}.dmvi [variant=small] [screen=480x800] [origin=${icons_dir}/480x800/${module}.dmvi]
 
 # === License ===
 license=./LICENSE => ${destination}/${module}/LICENSE [origin=${repo_dir}/LICENSE]
