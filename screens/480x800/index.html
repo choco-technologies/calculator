@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Calculator</title><link rel="stylesheet" href="../../assets/fonts/inter.css"><style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131d;color:#fff;font:16px Inter,sans-serif;display:grid;place-items:center;height:100dvh;overflow:hidden}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.95)}
+#calc{width:480px;height:700px;position:relative;overflow:hidden;background:#17243e;isolation:isolate}
+.wall{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 85% 8%,#b5a5f9 0,transparent 42%),radial-gradient(ellipse at 8% 75%,#377f93 0,transparent 55%),linear-gradient(145deg,#19223e,#49477b 45%,#122b42)}
+svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.screen{position:absolute;left:20px;top:20px;width:440px;height:190px;border-radius:28px;background:#e8efff1c;border:1px solid #ffffff2c}
+.expr{position:absolute;left:24px;top:22px;width:392px;height:26px;text-align:right;font-size:20px;color:#c2d0eb}
+.text{position:absolute;left:24px;top:84px;width:392px;height:84px;text-align:right;font-size:68px;font-weight:600;letter-spacing:-2px;line-height:84px}
+.key{position:absolute;width:101px;height:79px;border-radius:26px;font-size:34px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 1px #fff4,0 7px 18px #0003}
+.k{background:#ffffff1e;border:1px solid #ffffff22}
+.f{background:#c4caff38;color:#e6e9ff;border:1px solid #ffffff30}
+.o{background:linear-gradient(135deg,#7b8cff,#a479c4);color:#fff}
+.e{background:linear-gradient(135deg,#43cea2,#2d9d84);color:#fff}
+</style></head><body>
+<div id="calc"><div class="wall"></div>
+<div class="screen"><div class="expr" id="expr"></div><div class="text" id="text">0</div></div>
+<button class="key f" id="k00" style="left:20px;top:234px">C</button>
+<button class="key f" id="k01" style="left:133px;top:234px">&plusmn;</button>
+<button class="key f" id="k02" style="left:246px;top:234px">%</button>
+<button class="key o" id="k03" style="left:359px;top:234px">&divide;</button>
+<button class="key k" id="k10" style="left:20px;top:325px">7</button>
+<button class="key k" id="k11" style="left:133px;top:325px">8</button>
+<button class="key k" id="k12" style="left:246px;top:325px">9</button>
+<button class="key o" id="k13" style="left:359px;top:325px">&times;</button>
+<button class="key k" id="k20" style="left:20px;top:416px">4</button>
+<button class="key k" id="k21" style="left:133px;top:416px">5</button>
+<button class="key k" id="k22" style="left:246px;top:416px">6</button>
+<button class="key o" id="k23" style="left:359px;top:416px">-</button>
+<button class="key k" id="k30" style="left:20px;top:507px">1</button>
+<button class="key k" id="k31" style="left:133px;top:507px">2</button>
+<button class="key k" id="k32" style="left:246px;top:507px">3</button>
+<button class="key o" id="k33" style="left:359px;top:507px">+</button>
+<button class="key k" id="k40" style="left:20px;top:598px">0</button>
+<button class="key k" id="k41" style="left:133px;top:598px">.</button>
+<button class="key f" id="k42" style="left:246px;top:598px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:35px;top:24px;width:30px;height:30px"><path d="M20 5H9l-6 7 6 7h11V5Z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg></button>
+<button class="key e" id="k43" style="left:359px;top:598px">=</button>
+</div><script src="../../assets/dmod.js"></script><script>
+const $=id=>document.getElementById(id);
+/* every character the application may send (the font of the view has only the characters of the page and of its scripts) */
+const CHARS=' 0123456789.-+eE:naIN/*%';
+dmod.prop('expr','');dmod.prop('text','0');
+dmod.onchange('expr',()=>{$('expr').innerText=dmod.get('expr');});
+dmod.onchange('text',()=>{$('text').innerText=dmod.get('text');});
+/* (one handler for each key, written out: the converter has no data-* attributes and no loops over elements) */
+$('k00').onclick=()=>dmod.emit('press',99);
+$('k01').onclick=()=>dmod.emit('press',110);
+$('k02').onclick=()=>dmod.emit('press',37);
+$('k03').onclick=()=>dmod.emit('press',47);
+$('k10').onclick=()=>dmod.emit('press',55);
+$('k11').onclick=()=>dmod.emit('press',56);
+$('k12').onclick=()=>dmod.emit('press',57);
+$('k13').onclick=()=>dmod.emit('press',42);
+$('k20').onclick=()=>dmod.emit('press',52);
+$('k21').onclick=()=>dmod.emit('press',53);
+$('k22').onclick=()=>dmod.emit('press',54);
+$('k23').onclick=()=>dmod.emit('press',45);
+$('k30').onclick=()=>dmod.emit('press',49);
+$('k31').onclick=()=>dmod.emit('press',50);
+$('k32').onclick=()=>dmod.emit('press',51);
+$('k33').onclick=()=>dmod.emit('press',43);
+$('k40').onclick=()=>dmod.emit('press',48);
+$('k41').onclick=()=>dmod.emit('press',46);
+$('k42').onclick=()=>dmod.emit('press',98);
+$('k43').onclick=()=>dmod.emit('press',61);
+</script></body></html>
