@@ -17,8 +17,10 @@
  * Backspace and C. The application ends when its claim is gone - the owner took the rent back.
  */
 
-#define DEFAULT_VIEW    "/eviews/calculator/calculator.dmv"     /* dmod-boot: views of the flash modules */
-#define EXT_VIEW        "/ext/views/calculator/calculator.dmv"  /* the view of the module on the external flash (it comes first) */
+#define PACKAGE_VIEW    "views/calculator/calculator.dmv"
+#define DEFAULT_VIEW    "/eviews/calculator/calculator.dmv"
+#define EXT_VIEW        "/ext/" PACKAGE_VIEW
+#define VIEW_PATH_SIZE  256u
 #define WAIT_MS         100u
 #define DISPLAY_WAIT_MS 10000u
 #define KEY_ENTER       0x28
@@ -65,10 +67,33 @@ static int claim_display(const char* display, const char* view, uint32_t* claim)
     return ret;
 }
 
+/* dmf-get installs views beside bin on a mounted volume. Use the same
+ * repository search as the loader so the module and its assets stay together. */
+static const char* find_view(char path[VIEW_PATH_SIZE])
+{
+    if (Dmod_FindModuleFile("calculator", NULL, path, VIEW_PATH_SIZE))
+    {
+        char* filename = strrchr(path, '/');
+        if (filename != NULL)
+        {
+            *filename = '\0';
+            char* bin = strrchr(path, '/');
+            if (bin != NULL && strcmp(bin + 1, "bin") == 0 &&
+                (size_t)(bin + 1 - path) + sizeof(PACKAGE_VIEW) <= VIEW_PATH_SIZE)
+            {
+                memcpy(bin + 1, PACKAGE_VIEW, sizeof(PACKAGE_VIEW));
+                if (Dmod_FileAvailable(path))
+                    return path;
+            }
+        }
+    }
+    return Dmod_FileAvailable(EXT_VIEW) ? EXT_VIEW : DEFAULT_VIEW;
+}
+
 int main(int argc, char* argv[])
 {
     const char* display = NULL;
-    const char* view = Dmod_FileAvailable(EXT_VIEW) ? EXT_VIEW : DEFAULT_VIEW;
+    const char* view = NULL;
     for (int i = 1; i < argc; i++)
     {
         if (strcmp(argv[i], "--display") == 0 && i + 1 < argc)
@@ -76,6 +101,10 @@ int main(int argc, char* argv[])
         else if (argv[i][0] != '\0')
             view = argv[i];
     }
+
+    char view_path[VIEW_PATH_SIZE];
+    if (view == NULL)
+        view = find_view(view_path);
 
     uint32_t claim = 0;
     int ret = claim_display(display, view, &claim);
