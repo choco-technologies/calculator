@@ -9,7 +9,7 @@ calculator [--display NAME] [<view>]
 | Argument | Meaning |
 |----------|---------|
 | `--display NAME` | the display to claim, or the rent of one (`<display>/<n>`, which the launcher passes); default: the first display |
-| `<view>` | the view to show, default `/eviews/calculator/calculator.dmv` |
+| `<view>` | the view to show. The default comes from the same package as the module on SD or external flash, with `/eviews/calculator/calculator.dmv` as the firmware fallback |
 
 Exit code: 0 when the claim is gone (the rent was taken back), else the error of `libdmview_claim()` (`-ENODEV` when there is no such display
 or rent after 10 seconds).
