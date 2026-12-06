@@ -54,8 +54,8 @@ set(DMOD_MODULE_NAME        calculator)
 # Author (should be string)
 set(DMOD_AUTHOR_NAME        "Patryk Kubiak")
 
-# Stack size for the module (should be integer)
-set(DMOD_STACK_SIZE         3072)
+# Opening the view on an SD card calls through dmview, the VFS and the FAT driver on this stack.
+set(DMOD_STACK_SIZE         4096)
 
 # Priority for the thread of the module (should be integer)
 set(DMOD_PRIORITY           1)
