@@ -67,7 +67,7 @@ set(DMOD_DMR_PATH           ${CMAKE_CURRENT_SOURCE_DIR}/calculator.dmr)
 # default one and the one for the 1-bit e-paper) becomes the module's icon in the launcher
 # views/<screen>/calculator.dmvs: the 1-bit e-paper (generated), screens/<screen>/index.html: the color screens (a page, converted by todmvs)
 set(DMOD_ASSETS_PATHS       ${CMAKE_CURRENT_SOURCE_DIR}/views ${CMAKE_CURRENT_SOURCE_DIR}/screens)
-set(DMOD_ASSETS_SCREENS     epaper-240x320 480x800)
+set(DMOD_ASSETS_SCREENS     epaper-240x320 480x800 800x1280)
 set(DMOD_ICON_PATH          ${CMAKE_CURRENT_SOURCE_DIR}/icons)
 
 # List of MAL interfaces implemented by this module (leave empty if none)
